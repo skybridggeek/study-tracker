@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**A calm, local-first study timer and session log for Windows and Linux**
+**A complete, local-first study workspace for Windows and Linux**
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -15,11 +15,10 @@
 
 ## Overview
 
-Study Tracker helps you focus on one study session at a time and see where
-your hours go. Pick a subject, start a stopwatch or Pomodoro-style timer, and
-Study Tracker keeps a private log of every session on your computer. The
-dashboard shows your daily goal, current streak, weekly activity and subject
-breakdown — no account, no server, no internet needed.
+Study Tracker brings your study day together in one private desktop app: a
+built-in study timer and Pomodoro, a weekly planner, a timetable, subject
+lists, statistics and a grade calculator. Everything is stored locally on your
+computer — no account, no server, no internet needed.
 
 ## Install on Windows
 
@@ -59,30 +58,49 @@ prints the package names for Arch and Debian/Ubuntu. Remove it later with
 
 ## Features
 
-- **Dashboard** — today's progress ring, daily goal, current streak, weekly
-  activity chart, subject breakdown and recent sessions.
-- **Focus timer** — count-up stopwatch or a Pomodoro countdown (15 / 25 / 50
-  minutes), with pause, resume, reset, session notes and a gentle chime when
-  time is up. The timer keeps running while you visit other pages and across
-  restarts.
-- **Subjects** — organize courses or topics with a color and an optional weekly
-  hour goal; see weekly progress and total time per subject.
-- **History** — every session grouped by day, filterable by subject, with
-  manual logging for study you did away from the timer.
-- **Settings** — light, dark or system theme, adjustable daily study goal,
-  JSON backup export/import and a full data reset.
-- **Private by design** — everything is stored locally on your computer. There
-  is no account, analytics, cloud sync or network request at runtime.
+- **Dashboard** — pick a subject and run the count-up study timer with
+  start/pause/resume/stop, see today's total time, completed sessions, daily
+  goal ring and Today's Plan, with one-click subject selection from a planned
+  session. Keyboard shortcuts: `Space` starts/pauses/resumes, `Esc` stops.
+  Interrupted sessions are offered for recovery after a crash or restart.
+- **Pomodoro** — a tomato mascot focus timer with configurable work, short
+  break and long break lengths and sessions until a long break, cycle
+  progress dots, audible beeps, and automatic logging of completed or skipped
+  focus sessions. `Space` runs the timer, `Esc` bails out.
+- **Timetable** — keep multiple weekly timetables (Saturday–Thursday), set the
+  day start/end and slot size, manage color-coded categories, and click any
+  slot to add, edit, move or delete blocks with title, room and notes.
+- **Schedule** — a weekly planner with week navigation and today's plan. Add
+  planned sessions with subject, day, time, duration and topic, see them on
+  the Dashboard, and delete plans when they are no longer needed.
+- **Subjects** — add and delete subjects and give each one a custom color
+  using the built-in HSV color picker, which flows through timers, plans,
+  timetable blocks, stats and grades.
+- **Stats** — current day streak, sessions in the last 7 days, a 7-day
+  activity chart and total time per subject.
+- **Grades** — a grade calculator with multiple years/calculators, Semester 1
+  and Semester 2 modules, coefficients, exam weights, TD/TP components and
+  grades out of 20. Module, semester and annual averages update live, with a
+  10/20 pass threshold.
+- **Settings** — daily study goal, Pomodoro configuration, a shortcut
+  reference, and JSON backup export/import covering subjects, plans, sessions,
+  timetables and grades. Importing a backup from the earlier Windows app is
+  supported.
+- **Private by design** — everything is stored locally on your computer.
+  There is no account, analytics, cloud sync or network request at runtime.
 
 ## Your data
 
-Subjects, sessions and settings live in local app storage for the desktop app:
+Subjects, sessions, plans, timetables, grades and settings are stored in the
+desktop app's local webview storage:
 
 - Linux: `~/.local/share/com.mehdi.study-tracker/`
 - Windows: `%APPDATA%\com.mehdi.study-tracker\`
 
-Use **Settings → Export backup** to save a portable JSON copy, and **Import
-backup** to restore it on another computer.
+Use **Settings → Export Data** to save a portable JSON backup, and **Import
+Data** to restore it on another computer or bring over a backup from the
+Windows Electron build. Data from the earlier 0.1.x release of this app is
+migrated automatically on first launch.
 
 ## Tech Stack
 
@@ -92,7 +110,8 @@ backup** to restore it on another computer.
 | Language | TypeScript 6 |
 | Build tool | Vite 8 |
 | Desktop shell | Tauri 2 (Rust) |
-| Styling | CSS |
+| Local persistence | WebView localStorage with a database-style API |
+| Styling | CSS and inline theme tokens |
 | Development rules | ESLint 10 |
 | Package manager | npm |
 
@@ -103,21 +122,14 @@ study-tracker/
 ├── public/
 │   └── favicon.svg          # Browser tab icon
 ├── src/
-│   ├── components/
-│   │   └── Icon.tsx         # Inline SVG icon set
-│   ├── views/
-│   │   ├── Dashboard.tsx    # Daily overview, chart, recent sessions
-│   │   ├── Focus.tsx        # Stopwatch / Pomodoro timer
-│   │   ├── Subjects.tsx     # Subject management and weekly goals
-│   │   ├── History.tsx      # Session log and manual entry
-│   │   └── Settings.tsx     # Theme, daily goal, backup/restore
-│   ├── App.tsx              # App shell, navigation and state
-│   ├── lib.ts               # Date, duration and statistics helpers
-│   ├── storage.ts           # Local persistence and backup validation
-│   ├── styles.css           # Design tokens, layout and themes
-│   ├── types.ts             # Shared data types
+│   ├── App.tsx              # All 8 sections, modals and application state
+│   ├── db.ts                # Local persistence, backup import/export, migrations
+│   ├── styles.css           # Base styles and dark scrollbars
 │   └── main.tsx             # React entry point
-├── src-tauri/               # Tauri desktop shell (Rust)
+├── src-tauri/
+│   ├── src/main.rs          # Tauri commands for saving/reading backup files
+│   ├── capabilities/        # Tauri permissions (dialog)
+│   └── tauri.conf.json      # Window, bundle and version configuration
 ├── install.sh               # Build and install the Linux desktop app
 ├── install.ps1              # Download and install the Windows app
 ├── screenshot.png           # Dashboard preview
@@ -183,7 +195,7 @@ npm run build
 
 ## Releases
 
-Pushing a version tag such as `v0.1.0` runs the Windows release workflow in
+Pushing a version tag such as `v0.2.0` runs the Windows release workflow in
 GitHub Actions, builds the NSIS installer and attaches
 `study-tracker-windows-x64-setup.exe` to that GitHub release. `install.ps1`
 is the one-line PowerShell installer that downloads it.

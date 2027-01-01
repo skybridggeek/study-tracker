@@ -13,9 +13,29 @@
 
 ## Overview
 
-Study Tracker is a front-end project built with React, TypeScript, and Vite. It currently provides a polished starter interface with responsive layouts, dark-mode-aware styling, and a small interactive counter. The application is ready to be expanded into a full study-tracking tool.
+Study Tracker is a React, TypeScript, and Vite front-end packaged as a Tauri desktop app for Linux (and it still builds as a website). It currently provides a polished starter interface with responsive layouts, dark-mode-aware styling, and a small interactive counter. The application is ready to be expanded into a full study-tracking tool.
 
 > **Project status:** The repository is in the initial UI/starter stage. Features such as subjects, study sessions, progress metrics, persistence, and authentication have not been implemented yet.
+
+## Install on Linux
+
+From a checkout:
+
+```bash
+./install.sh
+```
+
+Or directly:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skybridggeek/study-tracker/main/install.sh | bash
+```
+
+The installer builds the Tauri desktop app, puts it in
+`~/.local/bin/study-tracker`, and adds the launcher entry and icon. It needs
+Node.js, Rust, and the Tauri Linux dependencies; if anything is missing it
+prints the package names for Arch and Debian/Ubuntu. Remove it later with
+`./install.sh --uninstall`.
 
 ## Current Features
 
@@ -36,6 +56,7 @@ Study Tracker is a front-end project built with React, TypeScript, and Vite. It 
 | UI | React 19 |
 | Language | TypeScript 6 |
 | Build tool | Vite 8 |
+| Desktop shell | Tauri 2 (Rust) |
 | Styling | CSS / CSS nesting |
 | Development rules | ESLint 10 |
 | Package manager | npm |
@@ -56,6 +77,8 @@ study-tracker/
 │   ├── App.css              # Component and layout styles
 │   ├── index.css            # Global theme and base styles
 │   └── main.tsx             # React entry point
+├── src-tauri/               # Tauri desktop shell (Rust)
+├── install.sh               # Build and install the Linux desktop app
 ├── eslint.config.js         # ESLint configuration
 ├── index.html               # HTML entry document
 ├── package.json             # Dependencies and npm scripts
@@ -99,7 +122,8 @@ study-tracker/
    http://localhost:5173
    ```
 
-The browser refreshes automatically as source files are edited.
+The browser refreshes automatically as source files are edited. To run the
+desktop app in development instead, use `npm run tauri -- dev`.
 
 ## Available Scripts
 
@@ -109,6 +133,9 @@ The browser refreshes automatically as source files are edited.
 | `npm run build` | Type-check the application and create a production build in `dist/` |
 | `npm run lint` | Run ESLint across the project |
 | `npm run preview` | Serve the production build locally for testing |
+| `npm run tauri -- dev` | Run the Tauri desktop app in development |
+| `npm run tauri -- build -- --no-bundle` | Build the desktop release binary |
+| `npm run tauri -- build` | Build installers in `src-tauri/target/release/bundle` |
 
 ## Development
 

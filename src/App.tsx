@@ -1296,7 +1296,7 @@ export default function App() {
 
         {timerState !== 'idle' && (
           <div style={{ marginTop: 16 }}>
-            <input value={stopNotes} onChange={e => setStopNotes(e.target.value)} placeholder="Session notes (optional)"
+            <input dir="auto" value={stopNotes} onChange={e => setStopNotes(e.target.value)} placeholder="Session notes (optional)"
               style={{ padding: '8px 12px', borderRadius: 8, border: `1px solid ${C.border}`, background: C.bg, color: C.text, fontSize: 13, width: '100%', maxWidth: 300 }} />
           </div>
         )}
@@ -1443,7 +1443,7 @@ export default function App() {
                 <input type="number" min={5} step={5} value={planForm.duration} onChange={e => setPlanForm({...planForm, duration: e.target.value})} required
                   style={{ flex: 1, padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: C.bg, color: C.text, fontSize: 14 }} />
               </div>
-              <input placeholder="Topic (optional)" value={planForm.topic} onChange={e => setPlanForm({...planForm, topic: e.target.value})}
+              <input dir="auto" placeholder="Topic (optional)" value={planForm.topic} onChange={e => setPlanForm({...planForm, topic: e.target.value})}
                 style={{ padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: C.bg, color: C.text, fontSize: 14 }} />
               <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
                 <button type="button" onClick={() => setAddingDay(null)} style={{ flex: 1, padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: 'transparent', color: C.textSecondary, cursor: 'pointer', fontWeight: 600 }}>Cancel</button>
@@ -1460,7 +1460,7 @@ export default function App() {
     <div style={{ maxWidth: 640, margin: '0 auto' }}>
       <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 20 }}>Subjects</h2>
       <form onSubmit={addSubject} style={{ display: 'flex', gap: 10, marginBottom: 24 }}>
-        <input name="name" placeholder="New subject name" required
+        <input dir="auto" name="name" placeholder="New subject name" required
           style={{ flex: 1, padding: '12px 14px', borderRadius: 12, border: `1px solid ${C.border}`, background: C.surface, color: C.text, fontSize: 15, outline: 'none' }} />
         <button type="submit" style={{ padding: '12px 24px', borderRadius: 12, border: 'none', background: C.blue, color: '#fff', fontWeight: 700, cursor: 'pointer', fontSize: 15 }}>Add</button>
       </form>
@@ -1648,7 +1648,7 @@ export default function App() {
       <Card style={{ padding: 28, width: 360 }}>
         <h3 style={{ marginBottom: 16, fontSize: 18, fontWeight: 700 }}>{timetableModal?.mode === 'edit' ? 'Edit Timetable' : 'New Timetable'}</h3>
         <form onSubmit={e => { e.preventDefault(); saveTimetable(); }} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <input placeholder="Title (e.g. Fall 2026)" required value={timetableForm.title} onChange={e => setTimetableForm({ ...timetableForm, title: e.target.value })}
+          <input dir="auto" placeholder="Title (e.g. Fall 2026)" required value={timetableForm.title} onChange={e => setTimetableForm({ ...timetableForm, title: e.target.value })}
             style={{ padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: C.bg, color: C.text, fontSize: 14 }} />
           <div style={{ display: 'flex', gap: 10 }}>
             <div style={{ flex: 1 }}>
@@ -1695,7 +1695,7 @@ export default function App() {
           <form onSubmit={e => { e.preventDefault(); saveCategory(); }} style={{ display: 'flex', gap: 8 }}>
             <button type="button" onClick={() => openColorPicker(newCategoryForm.color, (col) => setNewCategoryForm(f => ({ ...f, color: col })))}
               style={{ width: 40, height: 40, borderRadius: 10, border: `1px solid ${C.border}`, padding: 0, background: newCategoryForm.color, cursor: 'pointer', flexShrink: 0 }} />
-            <input placeholder="Category name" required value={newCategoryForm.name} onChange={e => setNewCategoryForm({ ...newCategoryForm, name: e.target.value })}
+            <input dir="auto" placeholder="Category name" required value={newCategoryForm.name} onChange={e => setNewCategoryForm({ ...newCategoryForm, name: e.target.value })}
               style={{ flex: 1, padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: C.bg, color: C.text, fontSize: 14 }} />
             <button type="submit" style={{ padding: '0 16px', borderRadius: 10, border: 'none', background: C.blue, color: '#fff', cursor: 'pointer', fontWeight: 700 }}>Add</button>
           </form>
@@ -1721,7 +1721,7 @@ export default function App() {
             <option value="subject">Subject title</option>
           </select>
           {blockForm.titleMode === 'free' ? (
-            <input placeholder="Title (e.g. Study session)" required value={blockForm.title} onChange={e => setBlockForm({ ...blockForm, title: e.target.value })}
+            <input dir="auto" placeholder="Title (e.g. Study session)" required value={blockForm.title} onChange={e => setBlockForm({ ...blockForm, title: e.target.value })}
               style={{ padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: C.bg, color: C.text, fontSize: 14 }} />
           ) : (
             <select required value={blockForm.subjectId} onChange={e => {
@@ -1752,9 +1752,9 @@ export default function App() {
             <input type="number" min={5} step={5} required placeholder="Minutes" value={blockForm.duration} onChange={e => setBlockForm({ ...blockForm, duration: e.target.value })}
               style={{ flex: 1, padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: C.bg, color: C.text, fontSize: 14 }} />
           </div>
-          <input placeholder="Room (optional)" value={blockForm.room} onChange={e => setBlockForm({ ...blockForm, room: e.target.value })}
+          <input dir="auto" placeholder="Room (optional)" value={blockForm.room} onChange={e => setBlockForm({ ...blockForm, room: e.target.value })}
             style={{ padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: C.bg, color: C.text, fontSize: 14 }} />
-          <input placeholder="Notes (optional)" value={blockForm.notes} onChange={e => setBlockForm({ ...blockForm, notes: e.target.value })}
+          <input dir="auto" placeholder="Notes (optional)" value={blockForm.notes} onChange={e => setBlockForm({ ...blockForm, notes: e.target.value })}
             style={{ padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: C.bg, color: C.text, fontSize: 14 }} />
           <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
             {blockModal?.editingId && (
@@ -1934,7 +1934,7 @@ export default function App() {
               <Card style={{ padding: 28, width: 360 }}>
                 <h3 style={{ margin: '0 0 16px', fontSize: 18, fontWeight: 700 }}>New calculator</h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  <input autoFocus placeholder='e.g. L2 - 2026/2027' value={gradeYearName} onChange={e => setGradeYearName(e.target.value)}
+                  <input dir="auto" autoFocus placeholder='e.g. L2 - 2026/2027' value={gradeYearName} onChange={e => setGradeYearName(e.target.value)}
                     style={{ padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: C.bg, color: C.text, fontSize: 14 }} />
                   <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
                     <button onClick={() => setGradeYearModal(false)} style={{ flex: 1, padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: 'transparent', color: C.textSecondary, cursor: 'pointer', fontWeight: 600 }}>Cancel</button>
@@ -2041,7 +2041,7 @@ export default function App() {
             <Card style={{ padding: 28, width: 360 }}>
               <h3 style={{ margin: '0 0 16px', fontSize: 18, fontWeight: 700 }}>New calculator</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                <input autoFocus placeholder='e.g. L2 - 2026/2027' value={gradeYearName} onChange={e => setGradeYearName(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') saveGradeYear(); }}
+                <input dir="auto" autoFocus placeholder='e.g. L2 - 2026/2027' value={gradeYearName} onChange={e => setGradeYearName(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') saveGradeYear(); }}
                   style={inputStyle} />
                 <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
                   <button onClick={() => setGradeYearModal(false)} style={{ flex: 1, padding: 10, borderRadius: 10, border: `1px solid ${C.border}`, background: 'transparent', color: C.textSecondary, cursor: 'pointer', fontWeight: 600 }}>Cancel</button>

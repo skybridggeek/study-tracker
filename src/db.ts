@@ -110,7 +110,7 @@ interface Database {
 
 const DB_KEY = 'study-tracker:v1:db'
 const LEGACY_KEY = 'study-tracker:v1:data'
-const APP_VERSION = '0.2.0'
+const APP_VERSION = '0.2.1'
 
 function emptyDb(): Database {
   return {

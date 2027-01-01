@@ -1,6 +1,6 @@
 [package]
 name = "study-tracker"
-version = "0.2.0"
+version = "0.2.1"
 description = "A focused study tracker"
 authors = ["skybridggeek"]
 edition = "2021"

@@ -86,6 +86,9 @@ prints the package names for Arch and Debian/Ubuntu. Remove it later with
   reference, and JSON backup export/import covering subjects, plans, sessions,
   timetables and grades. Importing a backup from the earlier Windows app is
   supported.
+- **Arabic and mixed-language text** — bundles Noto Sans Arabic UI (SIL OFL)
+  so Arabic subject names, timetable blocks, plans and notes render cleanly and
+  stay connected, and free-text fields follow the text direction automatically.
 - **Private by design** — everything is stored locally on your computer.
   There is no account, analytics, cloud sync or network request at runtime.
 
@@ -120,11 +123,13 @@ migrated automatically on first launch.
 ```text
 study-tracker/
 ├── public/
-│   └── favicon.svg          # Browser tab icon
+│   ├── favicon.svg          # Browser tab icon
+│   └── licenses/            # Noto Sans Arabic UI license (SIL OFL)
 ├── src/
+│   ├── assets/              # Bundled Noto Sans Arabic UI font
 │   ├── App.tsx              # All 8 sections, modals and application state
 │   ├── db.ts                # Local persistence, backup import/export, migrations
-│   ├── styles.css           # Base styles and dark scrollbars
+│   ├── styles.css           # Base styles, font-face and dark scrollbars
 │   └── main.tsx             # React entry point
 ├── src-tauri/
 │   ├── src/main.rs          # Tauri commands for saving/reading backup files
@@ -195,7 +200,7 @@ npm run build
 
 ## Releases
 
-Pushing a version tag such as `v0.2.0` runs the Windows release workflow in
+Pushing a version tag such as `v0.2.1` runs the Windows release workflow in
 GitHub Actions, builds the NSIS installer and attaches
 `study-tracker-windows-x64-setup.exe` to that GitHub release. `install.ps1`
 is the one-line PowerShell installer that downloads it.
